@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #0d1220;
+  --color-panel: #151b2e;
+  --color-line: #252e48;
+  --color-fg: #e8ebf6;
+  --color-muted: #8a93b2;
+  --color-mark: #ffd24a;
+  --color-danger: #ff7a7a;
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-ink); color: var(--color-fg); font-family: var(--font-sans); }
+  body { margin: 0; min-height: 100vh; }
+  ::selection { background: var(--color-mark); color: #1a1400; }
+  :focus-visible { outline: 2px solid var(--color-mark); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--color-line); background: transparent; color: var(--color-fg); border-radius: .5rem; padding: .4rem .8rem; font-size: .875rem; font-weight: 500; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+  .btn:hover { background: var(--color-panel); border-color: var(--color-muted); }
+  .btn-primary { background: var(--color-mark); border-color: var(--color-mark); color: #1a1400; font-weight: 600; }
+  .btn-primary:hover { background: #ffdf7a; border-color: #ffdf7a; }
+  .btn-danger:hover { border-color: var(--color-danger); color: var(--color-danger); background: transparent; }
+  .field { width: 100%; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: .5rem; padding: .65rem .85rem; color: inherit; transition: border-color .15s; }
+  .field:focus { border-color: var(--color-mark); outline: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
